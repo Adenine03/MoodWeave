@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoodWeave - Project and Interview Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b2430;
+      --muted: #526174;
+      --paper: #ffffff;
+      --wash: #f3f6fa;
+      --line: #d7e0ea;
+      --accent: #3759a8;
+      --accent-soft: #edf2ff;
+      --warning: #fff5dc;
+      --warning-line: #d69a16;
+      --good: #eaf7f0;
+      --good-line: #43835c;
+      --code: #172033;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--wash);
+      font: 16px/1.68 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--accent); }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 22px 64px;
+    }
+
+    header {
+      padding: 38px clamp(22px, 5vw, 58px);
+      color: #fff;
+      background: linear-gradient(135deg, #182a50, #3e61a9);
+      border-radius: 20px;
+      box-shadow: 0 14px 36px #1720331c;
+    }
+
+    header h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: #e6ecfa;
+      font-size: 1.08rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #bfd0ff;
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+      margin-top: 24px;
+    }
+
+    nav {
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      padding: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    nav strong { display: block; margin-bottom: 10px; }
+
+    nav a {
+      display: block;
+      padding: 4px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+
+    article {
+      min-width: 0;
+      padding: clamp(20px, 4vw, 42px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 26px #1720330b;
+    }
+
+    section { scroll-margin-top: 18px; }
+
+    h2 {
+      margin: 2.2em 0 0.7em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+      color: #20345e;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      line-height: 1.2;
+    }
+
+    h2:first-child { margin-top: 0; }
+    h3 { margin: 1.7em 0 0.5em; color: #2d477d; line-height: 1.3; }
+    h4 { margin: 1.25em 0 0.35em; }
+    p { margin: 0.65em 0; }
+    li { margin: 0.28em 0; }
+    ul, ol { padding-left: 1.4em; }
+
+    .lead {
+      color: #31415b;
+      font-size: 1.1rem;
+    }
+
+    .callout, .warning, .success {
+      margin: 18px 0;
+      padding: 15px 18px;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent-soft);
+    }
+
+    .warning {
+      border-left-color: var(--warning-line);
+      background: var(--warning);
+    }
+
+    .success {
+      border-left-color: var(--good-line);
+      background: var(--good);
+    }
+
+    .small { color: var(--muted); font-size: 0.92rem; }
+
+    code {
+      padding: 0.12em 0.34em;
+      color: #273b62;
+      background: #edf1f7;
+      border-radius: 4px;
+      font: 0.92em ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      padding: 16px 18px;
+      color: #e7edf8;
+      background: var(--code);
+      border-radius: 10px;
+      font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+      tab-size: 4;
+    }
+
+    pre code {
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+    }
+
+    table {
+      width: 100%;
+      margin: 16px 0 22px;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #f0f4fa; }
+    td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    details {
+      margin: 12px 0;
+      padding: 12px 15px;
+      background: #f8fafd;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    summary { color: #20345e; cursor: pointer; font-weight: 700; }
+    details p:first-of-type { margin-top: 0.8em; }
+
+    .tag {
+      display: inline-block;
+      margin: 2px 4px 2px 0;
+      padding: 3px 8px;
+      color: #314a7c;
+      background: #edf2ff;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
+
+    .formula {
+      overflow-x: auto;
+      margin: 12px 0;
+      padding: 13px 15px;
+      background: #f3f6fb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: 0.95rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    footer {
+      margin: 22px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; }
+      nav { position: static; max-height: none; }
+      nav a { display: inline-block; margin-right: 10px; }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .page { max-width: none; padding: 0; }
+      header { color: #111; background: #fff; box-shadow: none; padding: 0 0 18px; }
+      header p, .eyebrow { color: #333; }
+      main { display: block; margin: 0; }
+      nav { display: none; }
+      article { padding: 0; border: 0; box-shadow: none; }
+      a { color: #111; text-decoration: none; }
+      pre { white-space: pre-wrap; color: #111; background: #f2f2f2; border: 1px solid #ccc; }
+      pre code { color: #111; }
+      details { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+      table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="eyebrow">Project walkthrough and interview preparation</p>
+      <h1>MoodWeave</h1>
+      <p>An interview-ready walkthrough of MoodWeave: the original recommender and demo, the user-disjoint Kaggle experiments, evaluation concepts, reproducible artifacts, and the completed aggregate-only final comparison.</p>
+    </header>
+
+    <main>
+      <nav aria-label="Table of contents">
+        <strong>Contents</strong>
+        <a href="#overview">1. Project in one view</a>
+        <a href="#data">2. Data and problem framing</a>
+        <a href="#notebooks">3. Notebook journey</a>
+        <a href="#rebuild">4. Rebuild workflow details</a>
+        <a href="#evaluation">5. Results and what they mean</a>
+        <a href="#kaggle-evaluation">Kaggle holdout workflow</a>
+        <a href="kaggle-final-experiment-report.md">Final experiment report</a>
+        <a href="#mood">6. Mood steering</a>
+        <a href="#shap">7. SHAP explainability</a>
+        <a href="#app">8. Streamlit application</a>
+        <a href="#concepts">9. Concepts glossary</a>
+        <a href="#interview">10. Interview preparation</a>
+        <a href="#limits">11. Limitations and next steps</a>
+        <a href="#run">12. Running and navigating the project</a>
+      </nav>
+
+      <article>
+        <section id="overview">
+          <h2>1. The project in one view</h2>
+          <p class="lead"><strong>MoodWeave is a prototype music recommender.</strong> It learns a ranking signal from implicit user-song interactions and song metadata, then lets a demo user rerank a small candidate pool toward a chosen valence/arousal target. The app also shows local SHAP contributions for the top recommendation.</p>
+
+          <div class="callout">
+            <strong>Short, accurate description:</strong> “I built a content-and-listening-history recommender using implicit interaction data, evaluated it against popularity baselines with top-K metrics, and created a Streamlit demo with optional mood-based reranking and SHAP explanations. The model's measured advantage over personalized popularity is small, so I treat it as a prototype rather than a proven improvement.”
+          </div>
+
+          <h3>What is already built</h3>
+          <ul>
+            <li>Exploratory analysis of catalog and interaction data.</li>
+            <li>An initial supervised baseline and an archived feature-experiment notebook.</li>
+            <li>A cleaner development workflow in <a href="../notebooks/04_recommender_rebuild.ipynb">notebooks/04_recommender_rebuild.ipynb</a>.</li>
+            <li>A separate, user-disjoint Kaggle training/development workflow in notebooks 05-07, plus a prepared one-time final-evaluation notebook 08.</li>
+            <li>A HistGradientBoosting classifier pipeline saved in <code>models/moodweave_recommender.joblib</code>.</li>
+            <li>Reusable inference and feature-building logic in <a href="../src/recommender.py">src/recommender.py</a>.</li>
+            <li>A Streamlit demo in <a href="../app.py">app.py</a>, including listener examples, valence/arousal sliders, Spotify links, ranking components, and a “Why this track?” panel.</li>
+          </ul>
+
+          <h3>End-to-end flow</h3>
+          <pre><code>interaction + song metadata
+              |
+              v
+history-based user/song features
+              |
+              v
+trained classifier estimates interaction ranking score
+              |
+              v
+scale model scores within the demo candidate pool
+              |
+              v
+blend model score with mood similarity
+              |
+              v
+top recommendations + Spotify links + local model explanation</code></pre>
+
+          <p>The important distinction is that the classifier does <strong>not</strong> detect a person's emotion. A user chooses an audio target on sliders, and a separate heuristic changes the order of the candidate songs.</p>
+        </section>
+
+        <section id="data">
+          <h2>2. Data and problem framing</h2>
+          <h3>Input tables</h3>
+          <table>
+            <thead><tr><th>File</th><th>Role</th><th>Important fields</th></tr></thead>
+            <tbody>
+              <tr><td><code>data/musics.csv</code></td><td>Song/catalog metadata.</td><td><code>spotify_id</code>, genre, valence, arousal, MSD artist ID; also an MSD song ID in the source.</td></tr>
+              <tr><td><code>data/playlists_visible.csv</code></td><td>Known development interactions and demo listener histories.</td><td><code>user_id</code>, <code>spotify_id</code>, <code>play_count</code>.</td></tr>
+              <tr><td><code>data/playlists_hidden.csv</code></td><td>Historical held-out interaction file. It is not used by the active rebuild's normal development cells.</td><td>User-song interactions.</td></tr>
+              <tr><td><code>data/unseen_musics.csv</code></td><td>Small candidate pool for the interactive demo.</td><td><code>spotify_id</code> only.</td></tr>
+              <tr><td><code>data/external/Music Info.csv</code></td><td>Kaggle track metadata and mapping from Kaggle track IDs to Spotify IDs.</td><td><code>track_id</code>, <code>spotify_id</code>, name, artist, tags, genre, year, duration, and audio features.</td></tr>
+              <tr><td><code>data/external/User Listening History.csv</code></td><td>Kaggle implicit-feedback history, scanned in chunks for cohort preparation and, only when explicitly confirmed, final evaluation.</td><td><code>track_id</code>, <code>user_id</code>, <code>playcount</code>; no event timestamps.</td></tr>
+              <tr><td><code>data/processed/kaggle_experiments/</code></td><td>Locally generated, Git-ignored cohort, dataset, and experiment outputs.</td><td>See the artifact inventory in the Kaggle evaluation section.</td></tr>
+            </tbody>
+          </table>
+
+          <p>In the EDA notebook, the source files contained 10,187 catalog rows, 780,142 visible interaction rows, 823,812 hidden interaction rows, and 228 demo-pool IDs. The EDA found 96,309 visible users and 13 genres. The rebuild reduces repeated catalog rows to 10,140 unique Spotify IDs and combines repeated visible user-song rows by summing play counts; its working interaction table has 780,142 unique user-song pairs.</p>
+
+          <p>The catalog has numeric audio features called <strong>valence</strong> and <strong>arousal</strong>, but no readable track-title or artist-name fields. The app therefore links by Spotify track ID and shows audio metadata, not human-readable names. Valence/arousal are treated as supplied catalog features; the app does not infer a person's real emotional state.</p>
+
+          <p>The newer Kaggle metadata includes readable artist/name fields and a broader audio catalog (50,674 canonical Spotify IDs from 50,683 Music Info rows after collapsing nine aliases). The Kaggle history contains 9,711,301 user-track rows. Its source is related to the same broad music-data lineage as the original project, so a user-disjoint split is not the same thing as an independent data-source replication. Keep the original data attribution and non-commercial license conditions with any use or redistribution.</p>
+
+          <h3>Why this is implicit-feedback recommendation</h3>
+          <p>The data records listening interactions, not explicit ratings such as “4 stars” or “I liked this.” The project treats a visible user-song interaction as a positive example. A song absent from visible history is <em>unobserved</em>, not necessarily disliked. To train a binary classifier, the workflow samples such unobserved songs as <strong>pseudo-negatives</strong>. That creates a tractable training problem, but it introduces label noise: some sampled songs may actually be liked, or may appear in the hidden file.</p>
+
+          <div class="warning">
+            <strong>Evaluation-history caveat:</strong> Earlier notebooks did read and use the hidden interaction file, including for exploratory evaluation and filtering sampled negatives. The separate Kaggle final evaluation has now completed under its locked protocol. Do not describe the older MoodWeave hidden-file results as historically blind; the Kaggle result is user-disjoint, but is not an independent-source replication.
+          </div>
+
+          <p>There is also a candidate-pool distinction: notebook evaluation ranks against the full catalog (about 10,140 unique songs before excluding a user's seen songs), while the Streamlit demo ranks only the 228 IDs in <code>unseen_musics.csv</code>. These are different tasks and their scores should not be compared as if candidate sets were identical.</p>
+        </section>
+
+        <section id="notebooks">
+          <h2>3. The notebook journey, from the beginning</h2>
+          <p>The project began with four numbered notebooks. Notebooks 05-08 were added for the separate Kaggle cohort workflow. Notebook 03 remains an archived experiment; notebooks 07-08 provide the current comparison and locked-final protocol. Older and Kaggle metrics are different experiments with different datasets, cohorts, and candidate definitions; never combine their scores into one leaderboard.</p>
+
+          <h3>Notebook 01 - EDA</h3>
+          <p><a href="../notebooks/01_eda.ipynb">notebooks/01_eda.ipynb</a> asks “What is in the data?” It loads the tables, checks shapes and columns, checks missing values, counts genres, summarizes valence/arousal, and describes the distribution of listener histories.</p>
+          <p>Useful findings include roughly 96 thousand listeners, a small catalog with 13 balanced-looking genre groups, and relatively short visible histories: the notebook's summary reports an average of about 8.1 unique songs per user. These facts explain why a per-user recommender needs to use limited history carefully and why cold-start users are not solved by the current design.</p>
+          <p><strong>Concepts:</strong> exploratory data analysis (EDA) is the inspection of data quality, ranges, distributions, and relationships before choosing modeling assumptions. It catches issues such as missing metadata, repeated IDs, skewed counts, and features on different scales.</p>
+
+          <h3>Notebook 02 - Initial modeling workflow</h3>
+          <p><a href="../notebooks/02_modeling.ipynb">notebooks/02_modeling.ipynb</a> turns user-song interactions into a labeled classification table. It marks observed interactions as label 1, samples songs absent from visible history as label 0, attaches genre/audio metadata, and creates user-summary features. Its first Logistic Regression model uses song genre, valence, and arousal as a non-personalized baseline; later cells add user-average audio features and evaluate recommendation lists.</p>
+
+          <p>The initial notebook is valuable as learning history, but the workflow evolved after evaluation review. It split labeled rows randomly for some AP/accuracy results, and it used the hidden file to identify sampled pseudo-negatives that were hidden positives (4,292 in one output). That avoids some false negative labels in that experiment, but it also means the hidden file influenced development. Later top-K evaluation also used hidden interactions. Treat those results as historical exploration, not an untouched final test.</p>
+
+          <div class="callout">
+            <strong>Why accuracy was not enough:</strong> About 86% of its validation rows were negatives, so a model could score high accuracy by mostly predicting negative. The notebook reported accuracy around 0.861 and AP around 0.278 for a user-aware Logistic Regression experiment. AP is more relevant to ordering positives ahead of negatives, but it still evaluates a sampled row set, not the exact top-N experience for each user.
+          </div>
+
+          <h3>Notebook 03 - Archived model-improvement experiments</h3>
+          <p><a href="../notebooks/03_model_improvement.ipynb">notebooks/03_model_improvement.ipynb</a> was an iteration notebook. It cached prepared data to speed up restarts, compared a current Logistic Regression baseline with genre-preference features, explored artist familiarity and user audio-profile features, and later compared model families and top-10 recommendations.</p>
+          <p>It helped surface useful ideas: per-user histories matter; genre and artist listening behavior can be features; row-level classification metrics and recommendation metrics answer different questions; and experiments should be reproducible. It also contains work that used the hidden interactions to choose or compare approaches, so it is preserved as an archive rather than presented as the clean, final evaluation story. Do not merge its historical metrics with the rebuild's metrics without matching splits, candidate sets, and label construction.</p>
+          <p>The cache file <code>data/model_improvement_cache.pkl</code> belongs to that workflow. It is prepared-data cache, not the deployable model. Changing source data or preprocessing can make such a cache stale.</p>
+
+          <h3>Notebook 04 - Active recommender rebuild</h3>
+          <p><a href="../notebooks/04_recommender_rebuild.ipynb">notebooks/04_recommender_rebuild.ipynb</a> is the clearest end-to-end modeling narrative. It documents the data rules, creates a per-user holdout from visible data, builds history-only features, trains multiple models, evaluates top-10 ranking, compares simple baselines, explores training-sample size, saves a development model, demonstrates mood reranking, and explores SHAP.</p>
+          <p>The notebook's optional hidden-check flag is <code>RUN_FINAL_HIDDEN_CHECK = False</code>. It should remain off during development. Because previous notebooks have already touched hidden data, even an eventual run would not establish a historically blind test.</p>
+
+          <h3>Notebooks 05-08 - Kaggle cohorts and evaluation</h3>
+          <ol>
+            <li><a href="../notebooks/05_kaggle_cohort_setup.ipynb">Notebook 05</a> constructs disjoint training/development/final eligibility groups and records counts/overlap checks without exporting final IDs.</li>
+            <li><a href="../notebooks/06_kaggle_data_preparation.ipynb">Notebook 06</a> builds canonical catalog features, training interactions, and separate development context/target data. It does not fit models.</li>
+            <li><a href="../notebooks/07_kaggle_experiment_comparison.ipynb">Notebook 07</a> compares E0-E4 and simple controls on the same development cohort, then runs robustness, three-way target rotation, subgroup summaries, and paired bootstrap analyses.</li>
+            <li><a href="../notebooks/08_kaggle_final_evaluation.ipynb">Notebook 08</a> contains the one-time final protocol. It was explicitly confirmed and completed; the saved notebook keeps the guard false by default.</li>
+          </ol>
+          <p>These are separate notebooks because cohort construction, preparation, development selection, and final evaluation have distinct data boundaries. The final notebook should not be used to tune features or choose a model.</p>
+        </section>
+
+        <section id="rebuild">
+          <h2>4. Notebook 04: the rebuild workflow, step by step</h2>
+          <h3>Step 1: load, normalize, and validate</h3>
+          <p>The notebook verifies expected columns before modeling, normalizes numeric audio fields, fills missing genre/artist labels with an explicit unknown category, reduces metadata to one row per Spotify ID, sums duplicate visible interactions, and checks that all demo candidates have metadata and do not occur in visible interactions. It fails loudly when basic data assumptions are violated.</p>
+          <p>This validation matters because an incorrect join can multiply examples or assign the wrong metadata. The rebuilt item catalog contains 10,140 unique Spotify IDs, and the demo pool contains 228 songs.</p>
+
+          <h3>Step 2: split interactions within each user</h3>
+          <p>For each user with at least two visible songs, the notebook holds out about 20% of that user's pairs, while retaining at least one pair in context history. With random seed 42, this produced 628,871 context interactions and 151,271 held-out positives across 96,309 users. An explicit set-intersection check confirmed zero train/validation user-song pair overlap.</p>
+          <pre><code>train_pair_keys = set(zip(train_pairs["user_id"], train_pairs["spotify_id"]))
+validation_pair_keys = set(zip(validation_pairs["user_id"], validation_pairs["spotify_id"]))
+overlap = train_pair_keys.intersection(validation_pair_keys)
+if overlap:
+    raise AssertionError(f"Train/validation interaction overlap: {len(overlap)}")</code></pre>
+          <p>This is a <strong>known-user</strong> evaluation: each evaluated listener has some context history. It is not a cold-start test. The split is random because the supplied interaction tables have no timestamp; it does not simulate “train on the past, predict the future.”</p>
+
+          <h3>Step 3: construct features from the history available at prediction time</h3>
+          <p>For each candidate, features combine song metadata and the user's context-history aggregates:</p>
+          <ul>
+            <li>Song valence and arousal.</li>
+            <li>User's average valence and arousal across known songs.</li>
+            <li>Number of distinct known songs and total known plays.</li>
+            <li>Known plays and share of plays for the candidate's genre.</li>
+            <li>Known plays and share of plays for the candidate's artist.</li>
+            <li>Candidate genre as a categorical feature.</li>
+          </ul>
+          <p>For a training positive, the target song is removed from the history aggregates before scoring that row. This is a <strong>leave-one-out</strong> adjustment: otherwise the target's own genre/audio/play counts could leak into the features used to predict its label. Validation targets are not part of the context history in the first place.</p>
+          <pre><code>profile_plays = rows["user_total_plays"].clip(lower=1)
+rows["user_genre_share"] = rows["user_genre_plays"] / profile_plays
+rows["user_artist_share"] = rows["user_artist_plays"] / profile_plays</code></pre>
+          <p>The <code>clip(lower=1)</code> prevents division by zero for sparse profiles. For the app, the inference implementation of the same feature logic lives in <a href="../src/recommender.py">src/recommender.py</a>.</p>
+
+          <h3>Step 4: create a manageable training set</h3>
+          <p>To limit memory and runtime, the initial model comparison samples up to 50,000 positive training interactions and draws one pseudo-negative per positive. Negative candidates are selected from catalog songs with no recorded visible interaction for that user. The hidden file is not consulted in this active cell.</p>
+          <pre><code>MAX_TRAIN_POSITIVES = 50_000
+NEGATIVES_PER_POSITIVE = 1
+
+positive_sample = train_pairs.sample(
+    n=min(MAX_TRAIN_POSITIVES, len(train_pairs)),
+    random_state=42,
+)
+# A sampled absent song is a pseudo-negative, not a confirmed dislike.</code></pre>
+          <p>To avoid knowingly labeling a visible interaction as negative, all visible seen-pairs are excluded from negative candidates. That includes held-out visible positives. This is a limited use of visible membership for label hygiene; it does not feed held-out genre/audio history into the model, but it is worth describing accurately if asked about split isolation.</p>
+
+          <h3>Step 5: use a preprocessing/model pipeline</h3>
+          <p>A scikit-learn <code>Pipeline</code> keeps feature transformation and classifier together. Numeric columns use median imputation and standardization; genre is one-hot encoded with unknown categories ignored. Keeping preprocessing inside the pipeline ensures the same transformations are applied during fit and inference.</p>
+          <pre><code>preprocessing = ColumnTransformer(
+    transformers=[
+        ("numeric", numeric_pipeline, NUMERIC_FEATURES),
+        ("genre", OneHotEncoder(handle_unknown="ignore"), ["genre"]),
+    ],
+    sparse_threshold=0,
+)
+pipeline = Pipeline([
+    ("preprocessor", preprocessing),
+    ("model", classifier),
+])</code></pre>
+          <p>The comparison includes Logistic Regression, Random Forest, and HistGradientBoosting. Logistic Regression is a linear baseline; Random Forest averages many decision trees; HistGradientBoosting builds trees sequentially to correct prior errors. The class imbalance is addressed in the Logistic Regression and Random Forest configurations through balanced class weights.</p>
+
+          <h3>Step 6: compare top-10 recommendations</h3>
+          <p>The notebook selects a fixed-seed sample of 200 users from the validation users. For each, it removes known context-history songs, scores the remaining full catalog, and checks the top 10 against held-out positives. Every model sees the same sampled users and candidate definition. The 228-song demo pool is not used for this validation table.</p>
+
+          <h3>Step 7: compare simple baselines and a training-cap variant</h3>
+          <p>Three reference scorers are added: deterministic random ranking, global popularity from context interactions, and personalized popularity using genre/artist shares plus a small popularity tie-breaker. They answer the practical question: does the trained classifier beat a simpler recommendation policy?</p>
+          <p>The positive-cap experiment compares HistGradientBoosting trained on 50,000 positives with a 100,000-positive fit. It uses the same validation users and the same top-K evaluation. It is a sensitivity experiment, not an independent test and not proof that the larger cap is better for future users.</p>
+
+          <h3>Step 8: choose and save a development model</h3>
+          <p>The notebook chooses among learned classifiers by Hit Rate@10 first, then NDCG@10, Precision@10, and Recall@10. It warns if a simple baseline matches or beats the learned model. The selected template is refit on all visible interactions for history context and up to 100,000 positive examples for model fitting, with one pseudo-negative per positive. The resulting joblib bundle records the pipeline, feature-column order, selected model name, positive-sample cap, and training seed.</p>
+          <p>The artifact is a fitted development model. It is not proof of final generalization: the same development validation was used for model selection and there is no untouched, historically blind evaluation set.</p>
+        </section>
+
+        <section id="evaluation">
+          <h2>5. Results and how to interpret them</h2>
+          <h3>Primary 50k model comparison</h3>
+          <table>
+            <thead>
+              <tr><th>Ranker</th><th>Precision@10</th><th>Recall@10</th><th>Hit Rate@10</th><th>NDCG@10</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Logistic Regression</td><td class="num">0.0270</td><td class="num">0.2029</td><td class="num">0.250</td><td class="num">0.1235</td></tr>
+              <tr><td>Random Forest</td><td class="num">0.0260</td><td class="num">0.1874</td><td class="num">0.240</td><td class="num">0.1057</td></tr>
+              <tr><td>HistGradientBoosting</td><td class="num">0.0295</td><td class="num">0.2165</td><td class="num">0.275</td><td class="num">0.1612</td></tr>
+              <tr><td>Personalized popularity</td><td class="num">0.0285</td><td class="num">0.2063</td><td class="num">0.265</td><td class="num">0.1575</td></tr>
+              <tr><td>Global popularity</td><td class="num">0.0115</td><td class="num">0.0788</td><td class="num">0.095</td><td class="num">0.0413</td></tr>
+              <tr><td>Random</td><td class="num">0.0000</td><td class="num">0.0000</td><td class="num">0.000</td><td class="num">0.0000</td></tr>
+            </tbody>
+          </table>
+          <p>HistGradientBoosting is the strongest learned model in this development comparison. However, personalized popularity is close: the Hit Rate difference is 0.010 (two more users out of 200 with at least one hit), and the NDCG difference is 0.0037. That is a small observed gap, not evidence of a statistically reliable ML advantage.</p>
+
+          <h3>Effect of the positive sample cap</h3>
+          <table>
+            <thead><tr><th>HistGradientBoosting setting</th><th>Positive examples</th><th>Precision@10</th><th>Recall@10</th><th>Hit Rate@10</th><th>NDCG@10</th></tr></thead>
+            <tbody>
+              <tr><td>Original fit</td><td class="num">50,000</td><td class="num">0.0295</td><td class="num">0.2165</td><td class="num">0.275</td><td class="num">0.1612</td></tr>
+              <tr><td>Larger fit</td><td class="num">100,000</td><td class="num">0.0310</td><td class="num">0.2223</td><td class="num">0.290</td><td class="num">0.1570</td></tr>
+            </tbody>
+          </table>
+          <p>The larger fit improves precision, recall, and hit rate slightly, while NDCG is a little lower. The measured fit took about 0.99 seconds for the model fit itself; that is not total end-to-end runtime. The trade-off is modest and the evaluation sample is small, so the change should not be presented as a proven improvement.</p>
+
+          <h3>Top-K metric definitions</h3>
+          <ul>
+            <li><strong>Precision@10:</strong> relevant held-out songs in the top 10 divided by 10. It measures how many displayed recommendations are relevant.</li>
+            <li><strong>Recall@10:</strong> relevant held-out songs in the top 10 divided by all relevant held-out songs available for that user. It measures how much of the known relevant set was recovered.</li>
+            <li><strong>Hit Rate@10:</strong> fraction of evaluated users with at least one relevant song in the top 10. This prioritizes reaching more listeners at least once.</li>
+            <li><strong>NDCG@10:</strong> a ranking metric that gives more credit when relevant songs appear near the top than near position 10.</li>
+            <li><strong>Average Precision (AP):</strong> summarizes precision at the ranks where positives appear. It can compare score ordering on a labeled candidate set, but sampled-negative AP is not interchangeable with full-catalog top-K performance.</li>
+          </ul>
+          <div class="warning">
+            <strong>Correct reporting language:</strong> “On a reused 200-user development validation sample, HistGradientBoosting narrowly led the personalized-popularity baseline on the selected top-10 metrics.” Avoid “the model is proven better,” “the scores are listening probabilities,” or “this is a blind test.”
+          </div>
+        </section>
+
+        <section id="kaggle-evaluation">
+          <h2>5A. Kaggle cohorts, E0-E4 experiments, and the locked evaluation</h2>
+          <p class="lead">This is a later, separate evaluation track—not a replacement for the historical notebooks above. It separates users into training, development, and final cohorts. The context3_v1 development comparison and robustness work were frozen before the one-time final evaluation was explicitly confirmed and completed.</p>
+
+          <h3>Why create a second evaluation track?</h3>
+          <p>The older MoodWeave workflow used its own visible/hidden interaction tables, and earlier exploration touched the hidden file. That history limits claims about a blind test. The Kaggle workflow asks a different question: can models trained on one user set rank held-out listened-to tracks for entirely different users on a fixed catalog? Users already present in MoodWeave's visible data are excluded from the new Kaggle cohorts. This reduces user overlap, but does not make the Kaggle source independent of the original music-data lineage.</p>
+
+          <h3>Cohort design and verified counts</h3>
+          <p>The cohort helper maps Kaggle <code>track_id</code> values through Music Info to Spotify IDs, then counts each new Kaggle user's distinct tracks in the 589-item catalog shared with MoodWeave. It partitions users by support:</p>
+          <table>
+            <thead><tr><th>Cohort</th><th>Rule / role</th><th>Users</th></tr></thead>
+            <tbody>
+              <tr><td>Existing MoodWeave users</td><td>IDs in <code>playlists_visible.csv</code>; not reused as Kaggle users.</td><td class="num">96,309</td></tr>
+              <tr><td>Kaggle training</td><td>New Kaggle IDs not assigned to development or final; includes users with history outside the shared 589 tracks.</td><td class="num">864,377</td></tr>
+              <tr><td>Development</td><td>Exactly three distinct shared-catalog tracks; deterministic assignment of two context tracks and one target.</td><td class="num">2,364</td></tr>
+              <tr><td>Final</td><td>At least four distinct shared-catalog tracks; not included in training or development.</td><td class="num">511</td></tr>
+            </tbody>
+          </table>
+          <p>The cohort manifest records zero pairwise overlap among the new training, development, and final groups, and zero existing-MoodWeave-user overlap with development/final. The training set combines mapped visible MoodWeave interactions with Kaggle interactions from the new training IDs only. Kaggle rows from users already in MoodWeave are not imported.</p>
+          <p>The 2,364 development count is not a typo for 2,634: the source rule is exactly three distinct shared Spotify tracks per new user, and the persisted manifest records 2,364 users and 7,092 deterministic assignments (three each). The final cohort's 511 users are counted by the at-least-four rule. The external final lock is intentionally not opened by development notebooks.</p>
+
+          <h3>Source datasets and generated datasets</h3>
+          <table>
+            <thead><tr><th>Path</th><th>Contents / purpose</th><th>Scale or boundary</th></tr></thead>
+            <tbody>
+              <tr><td><code>data/external/Music Info.csv</code></td><td>Kaggle track metadata, including track-to-Spotify mapping, artist/name/tags/genre, year/duration, and audio attributes.</td><td>50,683 rows; nine aliases collapsed into 50,674 canonical Spotify IDs.</td></tr>
+              <tr><td><code>data/external/User Listening History.csv</code></td><td>Kaggle user/track/playcount events; read in chunks. There are no timestamps.</td><td>9,711,301 rows; raw input is not modified.</td></tr>
+              <tr><td><code>data/processed/kaggle_experiments/cohorts/training_user_ids.csv</code></td><td>Permitted new Kaggle training IDs only.</td><td>864,377 IDs; no final IDs exported.</td></tr>
+              <tr><td><code>data/processed/kaggle_experiments/cohorts/development_assignments.csv</code></td><td>Three deterministic role assignments per development user: two context, one target.</td><td>7,092 rows; contains development IDs, not final IDs.</td></tr>
+              <tr><td><code>data/processed/kaggle_experiments/cohorts/manifest.json</code></td><td>Counts and overlap checks for cohort construction.</td><td>Records final count and isolation flags, but does not store final IDs.</td></tr>
+              <tr><td><code>data/processed/kaggle_experiments/datasets/kaggle_catalog_features.csv</code></td><td>Canonicalized Kaggle metadata, one row per Spotify ID.</td><td>50,674 items; complete numeric audio fields in the preparation report, with missing genre/tags.</td></tr>
+              <tr><td><code>data/processed/kaggle_experiments/datasets/shared_candidate_catalog.csv</code></td><td>Intersection of the Kaggle and MoodWeave catalogs used for every comparison.</td><td>589 candidate tracks.</td></tr>
+              <tr><td><code>data/processed/kaggle_experiments/datasets/training_interactions.csv</code></td><td>Training-only user/track/play-count rows, with a source label distinguishing Kaggle from MoodWeave-visible data.</td><td>6,323,661 rows: 6,212,708 Kaggle rows plus 110,953 aggregated visible pairs.</td></tr>
+              <tr><td><code>data/processed/kaggle_experiments/datasets/development_context.csv</code> and <code>development_targets.csv</code></td><td>Separate development contexts and one held-out target per user.</td><td>4,728 context rows and 2,364 target rows.</td></tr>
+            </tbody>
+          </table>
+          <p>Prepared user-level datasets remain local and Git-ignored; do not commit raw or derived user-level records. The versioned final report and aggregate-only metrics are distinct from those protected artifacts. The source listing states a CC BY-NC 4.0 license; preserve attribution and check the license before sharing data or derived artifacts.</p>
+
+          <h3>Model stages and feature concepts</h3>
+          <table>
+            <thead><tr><th>Experiment</th><th>Model / added signal</th><th>Concept to explain</th></tr></thead>
+            <tbody>
+              <tr><td>E0</td><td>Frozen MoodWeave model evaluated on the shared catalog.</td><td>A historical reference, not retrained on the Kaggle training cohort; its comparison with E1-E4 changes both data and features.</td></tr>
+              <tr><td>E1</td><td>HistGradientBoosting with Kaggle numeric audio attributes, year/duration, and artist/genre history shares.</td><td>Item-content features plus a basic personalized history signal.</td></tr>
+              <tr><td>E2</td><td>E1 plus listener audio-profile averages and candidate-to-profile differences.</td><td>User preference representation from training-only listening history.</td></tr>
+              <tr><td>E3</td><td>E2 plus log artist/genre play counts and unique-track counts, item popularity, user history size, and history-presence indicators.</td><td>Interaction-strength and popularity features with skew-reducing log transforms.</td></tr>
+              <tr><td>E4</td><td>LightGBM using the E3 feature set.</td><td>Change the estimator while holding the feature family and evaluation cohort fixed.</td></tr>
+              <tr><td>B0 / B1 / B2</td><td>Global training popularity / context-personalized artist-and-genre shares / deterministic random ranking.</td><td>Simple controls establish whether model complexity adds value.</td></tr>
+            </tbody>
+          </table>
+          <p>E1-E4 use a broad 50,674-item training catalog; ranking is evaluated only on the common 589 candidates. A single training run samples up to 100,000 positive user-item pairs and one unique unobserved pseudo-negative per positive (the robustness section also uses 500,000 positives). The pseudo-negative is not a confirmed dislike. History aggregates and item popularity are built only from the training interactions; the held-out development target is excluded from that user's context features.</p>
+
+          <h3>Development comparison results</h3>
+          <p>The main comparison evaluated all 2,364 development users against the same candidate set. Values below are Hit Rate@10 and NDCG@10:</p>
+          <table>
+            <thead><tr><th>Ranker</th><th>Hit Rate@10</th><th>NDCG@10</th></tr></thead>
+            <tbody>
+              <tr><td>E0 Frozen MoodWeave</td><td class="num">0.0212</td><td class="num">0.0088</td></tr>
+              <tr><td>B0 Global popularity</td><td class="num">0.0791</td><td class="num">0.0318</td></tr>
+              <tr><td>B1 Personalized artist/genre</td><td class="num">0.5085</td><td class="num">0.3759</td></tr>
+              <tr><td>B2 Deterministic random</td><td class="num">0.0186</td><td class="num">0.0088</td></tr>
+              <tr><td>E1 Audio features</td><td class="num">0.4628</td><td class="num">0.3478</td></tr>
+              <tr><td>E2 + User preferences</td><td class="num">0.4501</td><td class="num">0.3253</td></tr>
+              <tr><td>E3 + Interaction features</td><td class="num">0.4725</td><td class="num">0.3410</td></tr>
+              <tr><td>E4 + LightGBM</td><td class="num">0.4717</td><td class="num">0.3700</td></tr>
+            </tbody>
+          </table>
+          <p>B1 leads the development comparison in both displayed overall metrics. E3/E4 do not beat it overall. Do not select a model from a single development score or imply that more complex is better.</p>
+
+          <h3>Robustness, rotations, and paired uncertainty</h3>
+          <p>To reduce dependence on which of each development user's three assigned tracks was the target, all three choices were evaluated in turn, with the other two as context. Exact play counts were recovered for development assigned tracks. The same 2,364 users occur in every rotation, so a valid bootstrap keeps a user's rotations together rather than treating 7,092 user-rotation rows as independent users.</p>
+          <p>Across 100k/seed 42, 100k/seed 43, and 500k/seed 42, B1 Hit Rate@10 remained 0.5085. E3 Hit Rate ranged 0.4704-0.4725; E4 ranged 0.4683-0.4717. E3 NDCG ranged 0.3410-0.3690; E4 ranged 0.3542-0.3762, while B1 was 0.3759. This is a robustness check on the development cohort, not a new independent test.</p>
+          <p>For the three target rotations, the user-clustered overall bootstrap estimated these differences (learned model minus B1):</p>
+          <table>
+            <thead><tr><th>Metric</th><th>Comparison</th><th>Mean difference</th><th>95% user-bootstrap CI</th><th>Interpretation</th></tr></thead>
+            <tbody>
+              <tr><td>Hit Rate@10</td><td>E3 - B1</td><td class="num">-0.0337</td><td class="num">[-0.0458, -0.0220]</td><td>B1 higher in this development evaluation.</td></tr>
+              <tr><td>Hit Rate@10</td><td>E4 - B1</td><td class="num">-0.0354</td><td class="num">[-0.0470, -0.0241]</td><td>B1 higher in this development evaluation.</td></tr>
+              <tr><td>NDCG@10</td><td>E3 - B1</td><td class="num">-0.0327</td><td class="num">[-0.0405, -0.0249]</td><td>B1 ranks held-out targets better on average.</td></tr>
+              <tr><td>NDCG@10</td><td>E4 - B1</td><td class="num">-0.0036</td><td class="num">[-0.0103, 0.0033]</td><td>Interval crosses zero; no clear difference shown.</td></tr>
+            </tbody>
+          </table>
+          <p>The subgroup analysis is descriptive and exploratory. Artist+genre and neither-match groups favored learned models on some metrics; genre-only favored B1 strongly. Crucially, a target's artist/genre match is known only after revealing that target. It is <strong>not available to a recommender before ranking</strong>, so it must not be used as a deployment router. These are post-hoc slices, with multiple comparisons and small artist-only support.</p>
+
+          <h3>Context3_v1 final evaluation: completed protocol and results</h3>
+          <p>The frozen final comparison evaluated <strong>E1 Audio features</strong> and <strong>E2 + User preferences</strong>, with Hit Rate@10 primary and NDCG@10 secondary. Context3_v1 used 1,000 development users, 4,080 eligible supervised training episodes, and a separate locked final cohort of 511 new Kaggle users. Each final user had at least four distinct tracks in the shared catalog; three hash-assigned tracks formed context and all remaining observed shared-catalog tracks were binary targets. The fixed 589-track catalog therefore yielded 586 candidates per final user.</p>
+          <p>The completed run verified the v2 integrity sidecar (15 prepared artifacts plus four non-lock runtime inputs) and separately verified the external final lock: 511 users, zero matched-track-count mismatches. The lock is not part of the sidecar. The output contains aggregate metric tables and a manifest only; it saves no user IDs, assignments, per-user metrics, or trained models.</p>
+          <table>
+            <thead><tr><th>Metric</th><th>E1</th><th>E2</th><th>E2 - E1</th><th>Paired 95% user-bootstrap CI</th></tr></thead>
+            <tbody>
+              <tr><td>Precision@10</td><td class="num">0.0548</td><td class="num">0.0583</td><td class="num">+0.0035</td><td class="num">[+0.0016, +0.0055]</td></tr>
+              <tr><td>Recall@10</td><td class="num">0.4778</td><td class="num">0.5046</td><td class="num">+0.0267</td><td class="num">[+0.0111, +0.0434]</td></tr>
+              <tr><td>Hit Rate@10</td><td class="num">0.5088</td><td class="num">0.5342</td><td class="num">+0.0254</td><td class="num">[+0.0078, +0.0431]</td></tr>
+              <tr><td>NDCG@10</td><td class="num">0.4252</td><td class="num">0.4463</td><td class="num">+0.0211</td><td class="num">[+0.0111, +0.0317]</td></tr>
+            </tbody>
+          </table>
+          <p>E2 was higher on all four reported metrics on this cohort. The paired bootstrap used 10,000 resamples of users with replacement (seed 42), preserving each user's E1/E2 pairing. The primary and secondary intervals are above zero. Interpret this as a result on this locked cohort, not proof of temporal or independent-source generalization.</p>
+          <p>E1 uses 12 numeric audio attributes, year, duration, and artist/genre context shares. E2 adds each user's context-track audio-profile mean and candidate-to-profile absolute difference for each audio attribute. Both use the same median imputer and HistGradientBoosting configuration as the validated development pipeline. Full definitions, formulas, exact stored values, and interview explanations are in the <a href="kaggle-final-experiment-report.md">Kaggle final experiment report</a>.</p>
+          <p><a href="../notebooks/08_kaggle_final_evaluation.ipynb">notebooks/08_kaggle_final_evaluation.ipynb</a> and <a href="../src/kaggle_final_evaluation.py">src/kaggle_final_evaluation.py</a> implement the protocol. The output folder is write-once; do not rerun or tune on the same final cohort. The notebook keeps its confirmation guard false by default.</p>
+          <p>Even though final users are disjoint from training/development users, the data share source lineage, and the events have no timestamps. Describe this as a user-disjoint held-out evaluation on the fixed candidate catalog—not a temporal test, a fully independent-source replication, or proof of generalization to every listener.</p>
+
+          <h3>Implementation map</h3>
+          <table>
+            <thead><tr><th>Reference</th><th>What to inspect / explain</th></tr></thead>
+            <tbody>
+              <tr><td><a href="../src/kaggle_cohorts.py">src/kaggle_cohorts.py</a></td><td>User partitioning, deterministic two-context/one-target development assignment, overlap checks, and cohort manifest.</td></tr>
+              <tr><td><a href="../notebooks/05_kaggle_cohort_setup.ipynb">notebooks/05_kaggle_cohort_setup.ipynb</a></td><td>Reproducible cohort preparation and counts; no model fitting.</td></tr>
+              <tr><td><a href="../src/kaggle_data_prep.py">src/kaggle_data_prep.py</a></td><td>Metadata canonicalization, track-ID mapping, training-only interaction assembly, and separate development exports.</td></tr>
+              <tr><td><a href="../notebooks/06_kaggle_data_preparation.ipynb">notebooks/06_kaggle_data_preparation.ipynb</a></td><td>Preparation notebook for training interactions, catalog features, and development inputs.</td></tr>
+              <tr><td><a href="../src/kaggle_experiments.py">src/kaggle_experiments.py</a></td><td>E1-E4 features/models, pseudo-negative sampling, B0-B2 controls, candidate ranking, top-K metrics, and per-user development metrics.</td></tr>
+              <tr><td><a href="../notebooks/07_kaggle_experiment_comparison.ipynb">notebooks/07_kaggle_experiment_comparison.ipynb</a></td><td>Shared E0-E4 comparison, robustness runs, context-group analysis, and user-clustered bootstrap.</td></tr>
+              <tr><td><a href="../tests/test_kaggle_cohorts.py">tests/test_kaggle_cohorts.py</a>, <a href="../tests/test_kaggle_data_prep.py">tests/test_kaggle_data_prep.py</a>, <a href="../tests/test_kaggle_experiments.py">tests/test_kaggle_experiments.py</a>, and <a href="../tests/test_kaggle_final_evaluation.py">tests/test_kaggle_final_evaluation.py</a></td><td>Focused tests for cohort boundaries, preparation, feature/metric behavior, and final-evaluator safety on synthetic fixtures.</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Interview summary:</strong> “I created a user-disjoint context3_v1 protocol over a 589-track shared catalog, froze E1/E2 feature definitions from development, and evaluated them on 511 externally locked users. Each user had three deterministic context tracks and 586 candidates. E2 was higher on all four macro-averaged top-10 metrics; paired user-bootstrap intervals for primary Hit Rate@10 and secondary NDCG@10 were above zero. I interpret this as evidence on this cohort only: the feedback is implicit, the data have no timestamps, and user-disjointness is not source independence. I preserved aggregate metrics and did not retain per-user predictions or trained final models.”</p>
+        </section>
+
+        <section id="mood">
+          <h2>6. Mood steering: a separate reranking layer</h2>
+          <p>The classifier produces a model score from candidate-song and listener-history features. The user-selected target valence/arousal is applied <em>after</em> that classifier prediction. This is a reranking heuristic, not model retraining, emotion recognition, or evidence that a particular mood is improved by a track.</p>
+
+          <h3>How the score is built</h3>
+          <p>First, the classifier scores candidates. The app scales those scores within the current candidate pool so they can be blended with the audio similarity measure. If every model score is identical, the code uses 0.5 for all scaled values.</p>
+          <div class="formula">model_score_scaled = (model_score - minimum_candidate_score) / (maximum_candidate_score - minimum_candidate_score)</div>
+          <p>Then it calculates Euclidean distance between the track's valence/arousal and the user-selected target. Because both inputs are in the [0, 1] range, division by sqrt(2) normalizes the maximum possible distance to 1.</p>
+          <div class="formula">distance = sqrt((track_valence - target_valence)^2 + (track_arousal - target_arousal)^2) / sqrt(2)<br>mood_similarity = 1 - distance</div>
+          <p>Finally, it blends the two ranking components:</p>
+          <div class="formula">combined_score = (1 - mood_weight) * model_score_scaled + mood_weight * mood_similarity</div>
+          <p>At the default weight of 0.30, the model score receives 70% of the blend and mood similarity 30%. The slider can go as high as 0.60, making the mood heuristic more influential.</p>
+
+          <h3>What the experiments showed</h3>
+          <p>For one example listener, opposite target profiles at weight 0.30 retained all 10 tracks in the top-10 set but changed their order. At weight 0.60, compared with the lower target at 0.30, overlap dropped to 7 tracks and some Pop/Jazz songs entered. This demonstrates that the knob changes ranking sensitivity; it does <strong>not</strong> validate user satisfaction or mood benefit.</p>
+
+          <h3>Why SHAP and mood similarity are separate</h3>
+          <p>SHAP in this project explains the classifier component for a particular track. It does not explain the final blended score. The app therefore shows the model's strongest feature contributions and the track's mood-similarity value as separate pieces of information. If only the sliders change and the top track stays the same, its classifier SHAP values can stay the same; the target mood does not enter the classifier.</p>
+        </section>
+
+        <section id="shap">
+          <h2>7. SHAP and the “Why this track?” explanation</h2>
+          <p>SHAP (SHapley Additive exPlanations) assigns each model input a contribution relative to a baseline output for a particular prediction. In plain language, it estimates how each feature pushes the model output up or down for that one example, according to the chosen explainer setup.</p>
+          <p>The preprocessing pipeline turns the 11 input columns into 23 transformed features: standardized numeric fields plus one-hot genre indicators. The notebook verified that an explanation over five examples had shape (5, 23), matching those transformed columns. The explanation is generated for one recommended candidate at a time in the live app, rather than computing explanations for the entire candidate pool.</p>
+
+          <h3>Example from the notebook</h3>
+          <p>For a specific top recommendation, the notebook recorded a raw classifier score of 0.764, mood similarity of 0.864, and combined score of 0.959 using a 0.30 mood weight. The largest local SHAP contributions were:</p>
+          <table>
+            <thead><tr><th>Readable feature</th><th>SHAP contribution</th><th>Meaning for this one prediction</th></tr></thead>
+            <tbody>
+              <tr><td>Listening share for the track's genre</td><td class="num">+0.1831</td><td>Moved classifier output upward.</td></tr>
+              <tr><td>Track genre: Rock</td><td class="num">+0.0733</td><td>Moved classifier output upward.</td></tr>
+              <tr><td>Distinct songs in listener history</td><td class="num">-0.0714</td><td>Moved classifier output downward.</td></tr>
+              <tr><td>Track arousal</td><td class="num">+0.0247</td><td>Moved classifier output upward.</td></tr>
+              <tr><td>Listening history for this artist</td><td class="num">-0.0169</td><td>Moved classifier output downward.</td></tr>
+            </tbody>
+          </table>
+          <p>The numeric feature values shown in the notebook's SHAP table are transformed/standardized values. They are not raw listening counts or the listener's literal genre share. The SHAP contribution is also not a causal explanation, not proof of user preference, and not a calibrated probability that the person will listen.</p>
+
+          <h3>How the app uses it</h3>
+          <p>The app obtains the top recommendation's feature row, transforms it through the fitted pipeline's preprocessor, calculates SHAP values with a cached TreeExplainer for the HistGradientBoosting estimator, maps common feature names to readable labels, sorts by absolute contribution, and displays the strongest three. “Mood similarity” is displayed separately because the mood reranker is outside the classifier being explained.</p>
+          <div class="success">
+            <strong>Good interview explanation:</strong> “I used SHAP locally to make one recommendation more interpretable. The panel describes feature contributions to the classifier output for that candidate. It intentionally does not claim to explain the mood blend, causality, or a calibrated chance of listening.”
+          </div>
+        </section>
+
+        <section id="app">
+          <h2>8. The Streamlit application</h2>
+          <p><a href="../app.py">app.py</a> provides a small interactive interface, and <a href="../src/recommender.py">src/recommender.py</a> contains the shared inference logic. The app loads the saved model bundle, song metadata, visible interactions, and the demo candidate IDs. Streamlit caches the heavier assets and the SHAP explainer between reruns.</p>
+
+          <h3>What happens when a visitor uses it</h3>
+          <ol>
+            <li>The app chooses a deterministic sample of up to five eligible example listeners and labels them anonymously.</li>
+            <li>The visitor chooses an example listener and target valence/arousal, mood influence, and recommendation count.</li>
+            <li>The app summarizes that listener's visible history: known songs, most-played genre, and average valence/arousal.</li>
+            <li>On “Get recommendations,” the recommender removes songs the chosen listener has already heard from the 228-song demo pool.</li>
+            <li>It builds candidate features, scores them with the saved model, calculates mood similarity, blends the scores, sorts, and returns the top K.</li>
+            <li>The table offers Spotify links and displays genre, valence/arousal, model score, mood similarity, and combined ranking score.</li>
+            <li>The expander explains the top row's classifier contributions and shows its mood similarity separately.</li>
+          </ol>
+
+          <h3>Reusable feature and ranking functions</h3>
+          <p><code>build_history_tables</code> aggregates visible song history by user, genre, and artist. <code>build_feature_rows</code> joins those aggregates to candidate metadata and computes user/candidate features. <code>recommend_for_mood</code> validates inputs, rejects empty histories and invalid K values, excludes already-seen IDs, calls <code>predict_proba</code>, computes the two ranking components, creates Spotify URLs, and returns the sorted results.</p>
+          <p>The project now keeps the raw feature columns in the recommendation result so the app can explain the selected candidate. The Streamlit table still explicitly selects which columns to show, so retaining those internal values does not expose them in the visible table.</p>
+
+          <h3>Errors and user-facing limitations</h3>
+          <p>The app checks required bundle keys, validates metadata and interaction assumptions, and raises explicit errors for missing model data, unusable metadata, invalid play counts, missing candidate metadata, or no available history. It does not silently fabricate a recommendation when those inputs are invalid.</p>
+          <p>Its banner explains that IDs are anonymized, track titles are unavailable, and sliders steer audio metadata rather than detect emotion. Those are product limitations, not merely implementation details.</p>
+        </section>
+
+        <section id="concepts">
+          <h2>9. Concepts glossary</h2>
+          <table>
+            <thead><tr><th>Term</th><th>Plain-language meaning in MoodWeave</th></tr></thead>
+            <tbody>
+              <tr><td>Implicit feedback</td><td>Behavior such as a recorded listen, rather than an explicit star rating or “like.”</td></tr>
+              <tr><td>Positive interaction</td><td>A visible user-song pair used as a label of 1; evidence of an observed interaction, not necessarily a strong preference.</td></tr>
+              <tr><td>Pseudo-negative</td><td>An unobserved candidate sampled as label 0 for training. Absence of a record is not proof of dislike.</td></tr>
+              <tr><td>Feature engineering</td><td>Turning raw interactions and metadata into model inputs, such as genre share or average listener valence.</td></tr>
+              <tr><td>Leave-one-out</td><td>Removing a positive target song from its own user-history aggregate when creating the training row.</td></tr>
+              <tr><td>Data leakage</td><td>Information unavailable at prediction time, or from the evaluation target, sneaks into model features or decisions and makes results look better than they should.</td></tr>
+              <tr><td>One-hot encoding</td><td>Representing a category such as Rock with a binary indicator column so a model can use it.</td></tr>
+              <tr><td>Standardization</td><td>Rescaling numeric features to comparable units using training-set statistics; it can help models such as Logistic Regression.</td></tr>
+              <tr><td>Pipeline</td><td>A fitted object that chains preprocessing and a model so training and inference use the same transformations.</td></tr>
+              <tr><td>Candidate set</td><td>The songs the ranking system is allowed to consider for a user. Evaluation on the full catalog differs from the app's 228-song pool.</td></tr>
+              <tr><td>Top-K ranking</td><td>Ordering candidates and returning only the best K; the app defaults to a maximum of 10.</td></tr>
+              <tr><td>Known-user evaluation</td><td>Testing users for whom some history is available. It does not test a user with no interactions.</td></tr>
+              <tr><td>Cold start</td><td>The situation where a new user or new song has no interaction history; MoodWeave does not fully solve this.</td></tr>
+              <tr><td>Calibration</td><td>Whether a score such as 0.8 corresponds to an 80% real-world event rate. The app's ranking scores are not presented as calibrated listening probabilities.</td></tr>
+              <tr><td>Baseline</td><td>A simple reference method, such as popularity, used to check whether a more complex model adds value.</td></tr>
+              <tr><td>Development validation</td><td>Data used to compare or select models. Repeated decisions on it mean its score is not a fresh final-test estimate.</td></tr>
+              <tr><td>User-disjoint split</td><td>Training, development, and final cohorts contain different user IDs. This controls user overlap but does not guarantee independent source data or future-time validity.</td></tr>
+              <tr><td>Support-based cohort</td><td>A group defined by how many distinct catalog tracks a user has. The earlier Kaggle cohort pass used exactly three tracks for its 2,364-user development group and at least four for final eligibility; context3_v1 later sampled a separate 1,000-user development group from eligible existing users.</td></tr>
+              <tr><td>Target rotation</td><td>For development robustness, each of a user's three assigned tracks is held out once, with the other two used as context. The same person appears in all rotations.</td></tr>
+              <tr><td>Clustered bootstrap</td><td>A resampling method that samples users and keeps all of each sampled user's repeated observations together, avoiding the false assumption that rotations from one user are independent.</td></tr>
+              <tr><td>Multi-positive ranking</td><td>An evaluation where a user may have several held-out positives. Precision, recall, hit rate, and NDCG are computed from the binary relevance of the ranked candidates.</td></tr>
+              <tr><td>Holdout contamination</td><td>Using final-cohort results to tune, select, or redesign a model. After the one-time final run, changing the system based on its metrics weakens the holdout's role as a final estimate.</td></tr>
+              <tr><td>Source lineage</td><td>Where data originated and how sources are related. Different user IDs from a related dataset give user separation, not a fully independent replication.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="interview">
+          <h2>10. Interview preparation</h2>
+          <h3>60-second project introduction</h3>
+          <div class="callout">
+            “MoodWeave is a music-recommendation prototype built from implicit listening interactions and audio metadata. I built a Streamlit demo with optional user-selected valence/arousal reranking and local SHAP explanations. For a separate Kaggle experiment, I created user-disjoint training, development, and final cohorts. The frozen context3_v1 comparison used a 589-track catalog and evaluated E1 versus E2 on 511 externally locked users, with three deterministic context tracks and multi-positive top-10 metrics. E2 was higher across all four metrics, and paired user-bootstrap intervals for primary Hit Rate@10 and secondary NDCG@10 were above zero. The data are implicit and non-temporal, and user-disjointness is not source independence; I retained aggregate results but no per-user predictions or trained final models.”</div>
+
+          <h3>Likely questions and defensible answers</h3>
+          <details>
+            <summary>1. What problem does the project solve?</summary>
+            <p>It ranks songs for an existing listener using their observed history and catalog metadata, with a separate optional audio-profile reranking control. It is a prototype and does not infer emotion or claim clinical/psychological effects.</p>
+          </details>
+          <details>
+            <summary>2. Why is this an implicit-feedback problem?</summary>
+            <p>The dataset records user-song interactions and play counts, not explicit ratings. I use observed interactions as positives and sampled absent songs as pseudo-negatives. The latter are noisy because “not observed” does not mean “disliked.”</p>
+          </details>
+          <details>
+            <summary>3. Why sample negatives?</summary>
+            <p>Scoring every unobserved user-song pair would create a very large training table. Sampling gives a manageable classifier dataset. I use a reproducible seed and one pseudo-negative per positive in the main rebuild, and I disclose that the sampled negatives are not confirmed dislikes.</p>
+          </details>
+          <details>
+            <summary>4. How did you prevent a target from leaking into its own user profile?</summary>
+            <p>I build history tables from the training/context interactions and remove the candidate's own play/genre/artist contribution from a positive training row. Validation targets are not included in the context history. The builder tracks the row order while joining tables and verifies the feature-row count.</p>
+          </details>
+          <details>
+            <summary>5. Why use a per-user split?</summary>
+            <p>The product question is “given some known listening history for this person, can I rank another song they later held out?” Splitting within each user preserves context history and evaluates known users. A random row split can place the same user's behavior in both sides and does not model this task as directly.</p>
+          </details>
+          <details>
+            <summary>6. Is the split temporal?</summary>
+            <p>No. The supplied tables have no timestamps, so the current split is reproducible and random within each user, not a realistic past-to-future test. A temporal evaluation would be preferable if timestamped events become available.</p>
+          </details>
+          <details>
+            <summary>7. Why evaluate Precision@10, Recall@10, Hit Rate@10, and NDCG@10?</summary>
+            <p>The app presents a ranked shortlist. Precision measures the fraction of the displayed list that hits held-out positives; recall measures how much of a user's held-out positive set was recovered; hit rate asks whether the user received any hit; NDCG rewards placing hits higher. They complement one another.</p>
+          </details>
+          <details>
+            <summary>8. Why not report accuracy as the main result?</summary>
+            <p>The labeled data are imbalanced and contain many sampled negatives. A majority-class prediction can have high accuracy while ranking relevant songs poorly. Top-K metrics match the recommender's user-facing task more directly. AP can be useful on sampled candidates, but it is not the same as full-catalog recommendation quality.</p>
+          </details>
+          <details>
+            <summary>9. What is the strongest result?</summary>
+            <p>In the historical 200-user notebook-04 comparison, HistGradientBoosting had Hit Rate@10 of 0.275 and NDCG@10 of 0.1612; personalized popularity reached 0.265 and 0.1575. In the earlier 2,364-user Kaggle development comparison, B1 personalized artist/genre ranking led E3/E4 overall. These are separate datasets, users, and candidate definitions from the completed context3_v1 final comparison, where E2 exceeded E1 on the reported metrics.</p>
+          </details>
+          <details>
+            <summary>10. Why keep a personalized-popularity baseline?</summary>
+            <p>It tests whether a complex classifier is useful beyond ranking genres/artists a person already listens to. If a simple method matches or beats the ML model, it may be a better product choice because it is simpler and easier to explain.</p>
+          </details>
+          <details>
+            <summary>11. How does the model compare to the user's history?</summary>
+            <p>The model receives song-level audio/category features plus aggregates of the user's known history: average audio profile, history size, play counts, and genre/artist counts and shares. It learns a score for observed versus sampled-unobserved interactions.</p>
+          </details>
+          <details>
+            <summary>12. Why HistGradientBoosting?</summary>
+            <p>It was the strongest learned estimator in the older notebook-04 comparison and fitted quickly. In the new Kaggle comparison, E3 uses HistGradientBoosting but did not beat B1 overall; E4 uses LightGBM. I would not claim either model is the production winner before the frozen final evaluation.</p>
+          </details>
+          <details>
+            <summary>13. What does the mood slider actually do?</summary>
+            <p>It computes distance between a track's valence/arousal and a user-selected target, converts distance to similarity, and linearly blends that with the model's min-max-scaled score. It reranks predictions; it does not retrain the classifier or read the user's emotional state.</p>
+          </details>
+          <details>
+            <summary>14. What does SHAP explain here?</summary>
+            <p>It estimates local feature contributions to the classifier output for the selected candidate. The app explains the top recommendation only. The final mood blend is computed separately, so the SHAP table does not explain mood similarity or the combined score.</p>
+          </details>
+          <details>
+            <summary>15. Are the model scores probabilities?</summary>
+            <p>The classifier exposes a positive-class score through predict_proba, but the project has not established probability calibration. The app uses scores for ranking and explicitly says they are not listening probabilities. The mood-blended and min-max-scaled scores are even more clearly ranking values, not event probabilities.</p>
+          </details>
+          <details>
+            <summary>16. What are the main limitations?</summary>
+            <p>Sampled negatives are uncertain; histories are short; there are no timestamps; the app and Kaggle candidate pools differ; prior notebooks accessed the hidden file; and mood steering has not been validated with listeners. The final cohort has now been consumed for the frozen comparison, and the Kaggle source is related to the original data lineage.</p>
+          </details>
+          <details>
+            <summary>17. What would you do next?</summary>
+            <p>For future model or feature changes, first obtain fresh interaction labels or users and establish a new untouched holdout; do not reuse the completed final cohort as an untouched test. Then test mood steering with user feedback, obtain permitted readable metadata, add smoke tests/reproducible setup documentation, and consider deployment only after the evaluation story is solid.</p>
+          </details>
+          <details>
+            <summary>18. What did you learn?</summary>
+            <p>That recommender evaluation is not just fitting a classifier: the split must match the user task, features must not include held-out behavior, sampled negatives need careful interpretation, top-K ranking metrics differ from accuracy/AP, and a simple baseline can be very competitive. I also practiced packaging the inference path and explaining a model in an interactive app.</p>
+          </details>
+          <details>
+            <summary>19. How did you protect the Kaggle final cohort?</summary>
+            <p>I partitioned new Kaggle users by distinct support in the 589-track shared catalog. Training and development IDs are persisted separately; the final IDs are not exported into the development artifacts. Training interactions contain only permitted training users plus the pre-existing MoodWeave training cohort. Before the final run, the evaluator checks cohort counts, overlaps, source-row counts, and that no final user appears in training. The final notebook requires an explicit confirmation flag and saves aggregate metrics only.</p>
+          </details>
+          <details>
+            <summary>20. How do the development and final populations differ?</summary>
+            <p>There are two development stages to distinguish. The earlier cohort comparison used 2,364 new Kaggle users with exactly three shared-catalog tracks and a two-context/one-target protocol. The frozen context3_v1 comparison selected 1,000 development users from eligible existing MoodWeave users and used 4,080 eligible users for supervised training episodes. Its final cohort contains 511 separate new Kaggle users, each with at least four shared-catalog tracks; three become context and all remaining observed tracks become targets. Do not mix the older 2,364-user results with the context3_v1 final results.</p>
+          </details>
+          <details>
+            <summary>21. What did the Kaggle comparison show?</summary>
+            <p>On 2,364 development users, B1 personalized artist/genre ranking achieved Hit Rate@10 0.5085 and NDCG@10 0.3759. E3 achieved 0.4725 and 0.3410; E4 achieved 0.4717 and 0.3700. The three-rotation user-clustered bootstrap showed lower E3/E4 Hit Rate than B1; E4's NDCG interval crossed zero. These are development results, not final results.</p>
+          </details>
+          <details>
+            <summary>22. Why not route users to a model based on the context-match subgroup?</summary>
+            <p>The subgroup is defined by whether the hidden target matches the user's context artist/genre. That target information is unavailable before recommending, so using it to choose a model would leak the answer. I report those subgroups only as post-hoc diagnostics, not as an implementable routing policy.</p>
+          </details>
+          <details>
+            <summary>23. Has the final evaluation been run?</summary>
+            <p>Yes. The one-time context3_v1 comparison completed after explicit confirmation. Integrity and external lock checks passed for 511 users with zero matched-track-count mismatches. E2 exceeded E1 on the primary Hit Rate@10 and secondary NDCG@10 in this cohort, with paired 95% user-bootstrap intervals above zero. The evaluator saved aggregate metrics and a manifest, not final user IDs, assignments, per-user metrics, or trained models. Do not rerun or tune against this holdout.</p>
+          </details>
+          <details>
+            <summary>24. Is the final cohort a completely independent test?</summary>
+            <p>It is disjoint by user from MoodWeave-visible users and from the new training/development cohorts, which addresses user overlap. It comes from the same broad music-data lineage and has no timestamps, so it is not an independent-source replication or a temporal future test. I describe it narrowly as a user-disjoint held-out evaluation on the fixed common catalog.</p>
+          </details>
+
+          <h3>Interview language to prefer</h3>
+          <ul>
+            <li>Say “observed interaction” rather than “positive preference” when being precise.</li>
+            <li>Say “sampled pseudo-negative” rather than “dislike.”</li>
+            <li>Say “development validation” rather than “final test.”</li>
+            <li>Say “narrowly led in this comparison” rather than “proved better.”</li>
+            <li>Say “user-selected audio target” rather than “detected mood.”</li>
+            <li>Say “SHAP contribution to classifier output” rather than “the reason the user likes the track.”</li>
+            <li>Say “final evaluation completed on the locked user-disjoint cohort”; do not call it temporal or source-independent.</li>
+            <li>Say “user-disjoint” rather than “fully independent” when describing the Kaggle holdout.</li>
+          </ul>
+        </section>
+
+        <section id="limits">
+          <h2>11. Limitations and next steps</h2>
+          <h3>Current limitations to be transparent about</h3>
+          <ol>
+            <li><strong>Final holdout consumed:</strong> the one-time 511-user context3_v1 evaluation is complete. Earlier project notebooks also accessed MoodWeave's hidden interactions, so keep that historical caveat distinct from this separately locked run.</li>
+            <li><strong>Implicit labels:</strong> sampled unobserved songs are not confirmed negative feedback.</li>
+            <li><strong>Baseline advantage:</strong> in the Kaggle development evaluation, personalized artist/genre ranking exceeds E3/E4 on overall Hit Rate@10; model complexity has not shown an overall lift.</li>
+            <li><strong>Candidate-set mismatch:</strong> the Kaggle notebook ranks a fixed 589-track common catalog; the app recommends from 228 demo candidates.</li>
+            <li><strong>No temporal data:</strong> current evaluation does not simulate a future recommendation moment.</li>
+            <li><strong>Related source lineage:</strong> Kaggle users are separated from MoodWeave-visible users, but this is not an independent-source replication.</li>
+            <li><strong>No cold-start solution:</strong> app profiles require at least three known songs; sparse/new listeners need a fallback.</li>
+            <li><strong>Unvalidated mood heuristic:</strong> slider effects are measurable, but user usefulness has not been tested.</li>
+            <li><strong>Limited metadata:</strong> the catalog lacks track and artist display names.</li>
+            <li><strong>Operational checks still needed:</strong> document a clean setup, add lightweight tests for data validation/ranking, and decide whether to deploy.</li>
+          </ol>
+
+          <h3>Recommended order of work</h3>
+          <ol>
+            <li>Preserve the aggregate final metrics and manifest; do not rerun notebook 08 or use this holdout to select new features or models.</li>
+            <li>Report the predeclared primary metric (Hit Rate@10) and secondary metric (NDCG@10), including the paired user-bootstrap intervals and the cohort/candidate limitations.</li>
+            <li>For future iteration, collect new users or fresh interaction labels and establish a new holdout before changing features or ranking logic.</li>
+            <li>Run a small user-feedback test for mood steering, including a no-mood baseline and clear consent/expectation setting.</li>
+            <li>Improve track metadata and sparse-history fallback behavior.</li>
+            <li>Write reproducible setup instructions, add focused smoke tests, and consider deployment only after the evaluation story is solid.</li>
+          </ol>
+
+          <div class="warning">
+            <strong>Holdout rule:</strong> Keep <code>RUN_FINAL_HIDDEN_CHECK</code> off during development. For Kaggle, notebook 08 is a separate, one-time evaluation gate; its default false flag is safe to run, but setting it to true consumes the final holdout. Once run, do not tune and claim a fresh final score from the same users.
+          </div>
+        </section>
+
+        <section id="run">
+          <h2>12. Running and navigating the project</h2>
+          <h3>Start the demo on Windows</h3>
+          <p>From the repository root in PowerShell, with the project virtual environment available:</p>
+          <pre><code>.\.venv\Scripts\python.exe -m streamlit run app.py</code></pre>
+          <p>To install the project's listed packages into that environment:</p>
+          <pre><code>.\.venv\Scripts\python.exe -m pip install -r requirements.txt</code></pre>
+          <p class="small">The current requirements list includes NumPy, pandas, scikit-learn, plotting/Jupyter tools, Streamlit, and SHAP. The local environment previously reported Streamlit 1.67.0 and SHAP 0.51.0; those package versions are not pinned in the requirements file.</p>
+
+          <h3>Project map</h3>
+          <table>
+            <thead><tr><th>Path</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><a href="../notebooks/01_eda.ipynb">notebooks/01_eda.ipynb</a></td><td>Initial data exploration.</td></tr>
+              <tr><td><a href="../notebooks/02_modeling.ipynb">notebooks/02_modeling.ipynb</a></td><td>Initial classification and recommender experiments.</td></tr>
+              <tr><td><a href="../notebooks/03_model_improvement.ipynb">notebooks/03_model_improvement.ipynb</a></td><td>Archived feature/model experiments; preserve as project history.</td></tr>
+              <tr><td><a href="../notebooks/04_recommender_rebuild.ipynb">notebooks/04_recommender_rebuild.ipynb</a></td><td>Current documented rebuild, evaluation, cap test, demo examples, and SHAP exploration.</td></tr>
+              <tr><td><a href="../notebooks/05_kaggle_cohort_setup.ipynb">notebooks/05_kaggle_cohort_setup.ipynb</a></td><td>Training/development/final cohort counts and separation checks.</td></tr>
+              <tr><td><a href="../notebooks/06_kaggle_data_preparation.ipynb">notebooks/06_kaggle_data_preparation.ipynb</a></td><td>Builds Kaggle training interactions, canonical metadata, and development context/targets.</td></tr>
+              <tr><td><a href="../notebooks/07_kaggle_experiment_comparison.ipynb">notebooks/07_kaggle_experiment_comparison.ipynb</a></td><td>E0-E4 and baseline comparison, robustness, rotated targets, subgroup diagnostics, and clustered bootstrap.</td></tr>
+              <tr><td><a href="../notebooks/08_kaggle_final_evaluation.ipynb">notebooks/08_kaggle_final_evaluation.ipynb</a></td><td>One-time final protocol; completed after explicit confirmation, with a false-by-default guard.</td></tr>
+              <tr><td><a href="../src/kaggle_cohorts.py">src/kaggle_cohorts.py</a></td><td>Support-based user partitioning and deterministic development assignments.</td></tr>
+              <tr><td><a href="../src/kaggle_data_prep.py">src/kaggle_data_prep.py</a></td><td>Canonical Kaggle metadata and development-only dataset preparation.</td></tr>
+              <tr><td><a href="../src/kaggle_experiments.py">src/kaggle_experiments.py</a></td><td>Training samples, feature engineering, controls, and development ranking evaluation.</td></tr>
+              <tr><td><a href="../src/kaggle_final_evaluation.py">src/kaggle_final_evaluation.py</a></td><td>Confirmed, aggregate-only final-cohort evaluator; write-once output and paired user bootstrap.</td></tr>
+              <tr><td><a href="../src/recommender.py">src/recommender.py</a></td><td>Reusable history, feature, and mood recommendation functions.</td></tr>
+              <tr><td><a href="../app.py">app.py</a></td><td>Interactive Streamlit experience and local explanation panel.</td></tr>
+              <tr><td><a href="../models/moodweave_recommender.joblib">models/moodweave_recommender.joblib</a></td><td>Serialized fitted pipeline bundle for inference.</td></tr>
+              <tr><td><a href="../requirements.txt">requirements.txt</a></td><td>Python package list.</td></tr>
+            </tbody>
+          </table>
+          <p>For notebook work, restart the kernel and run the canonical rebuild in order when you need to regenerate variables or the model. The app itself loads the saved model bundle and does not need to rerun model training each time.</p>
+        </section>
+      </article>
+    </main>
+    <footer>MoodWeave project guide - based on the repository workflow and recorded development results. Treat metrics as development evidence, not an untouched final evaluation.</footer>
+  </div>
+</body>
+</html>
